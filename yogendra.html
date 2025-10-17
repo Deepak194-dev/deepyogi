@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Yogi 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body {background-color:#0f0f10;color:#fff;overflow-x:hidden;}
+/* PASSWORD SCREEN */
+.password-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#ff758c,#ff4b2b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1000;}
+.password-screen h2{font-size:2rem;margin-bottom:1rem;}
+.password-screen input{padding:.8rem 1rem;border:none;border-radius:8px;width:250px;text-align:center;font-size:1rem;margin-bottom:1rem;}
+.password-screen button{padding:.6rem 1.5rem;background-color:#fff;color:#ff4b2b;border:none;border-radius:25px;font-weight:600;cursor:pointer;transition:.3s;}
+.password-screen button:hover{background-color:#ff4b2b;color:#fff;}
+.error{color:#fff;background:rgba(0,0,0,0.3);padding:.5rem 1rem;border-radius:10px;margin-top:.5rem;display:none;}
+#hintText{color:#fff;margin-top:.8rem;font-size:.9rem;}
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,#ff7eb3,#ff758c,#ff4b2b);text-align:center;padding:2rem;}
+.hero h1{font-size:3rem;font-weight:700;animation:fadeIn 2s ease-in;}
+.hero p{font-size:1.2rem;margin-top:1rem;animation:fadeIn 3s ease-in;}
+.btn{margin-top:2rem;background-color:#fff;color:#ff4b2b;padding:.8rem 1.8rem;border:none;border-radius:25px;cursor:pointer;font-weight:600;transition:.3s;}
+.btn:hover{background-color:#ff4b2b;color:#fff;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* TIMELINE */
+.timeline{padding:80px 20px;background:#141414;text-align:center;}
+.timeline h2{font-size:2.5rem;margin-bottom:40px;color:#ff7eb3;}
+.timeline-container{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.timeline-card{background:#1e1e1f;padding:20px;border-radius:15px;min-width:260px;max-width:300px;transition:.3s;}
+.timeline-card:hover{background:#2a2a2b;transform:translateY(-5px);}
+
+/* WISHES */
+.wishes{padding:80px 20px;background:#0f0f10;text-align:center;}
+.wishes h2{font-size:2.5rem;color:#ff7eb3;margin-bottom:40px;}
+.wishes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.wish-card{background:#1e1e1f;border-radius:15px;padding:20px;text-align:left;transition:.3s;}
+.wish-card:hover{background:#29292a;transform:scale(1.03);}
+.wish-card h4{color:#ff7eb3;margin-bottom:10px;}
+
+/* GIFT */
+.gift{text-align:center;padding:80px 20px;background:#141414;}
+.gift h2{color:#ff7eb3;margin-bottom:30px;}
+.gift-box{width:120px;height:120px;background-color:#ff4b2b;margin:0 auto;border-radius:10px;position:relative;cursor:pointer;transition:.3s;}
+.gift-box::before{content:"";position:absolute;top:0;left:50%;width:20px;height:100%;background:white;transform:translateX(-50%);}
+.gift-box::after{content:"";position:absolute;top:50%;left:0;height:20px;width:100%;background:white;transform:translateY(-50%);}
+.message{display:none;margin-top:20px;font-size:1.2rem;color:#fff;animation:fadeIn 1s ease-in;}
+
+/* FOOTER */
+footer{padding:30px;text-align:center;background-color:#0b0b0c;color:#bbb;font-size:.9rem;}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* MEDIA QUERIES */
+@media (max-width:768px){.hero h1{font-size:2.2rem;}.hero p{font-size:1rem;}}
+@media (max-width:480px){.hero h1{font-size:1.8rem;}.btn{font-size:.9rem;padding:.7rem 1.2rem;}}
+
+/* ===== NEW SECTIONS ===== */
+.profile-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);border-radius:20px;padding:20px;display:inline-block;box-shadow:0 0 15px rgba(255,255,255,0.3);margin:20px;animation:float 3s ease-in-out infinite;text-align:center;}
+.profile-card img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #fff;}
+.games,.jokes{margin:40px auto;max-width:600px;text-align:center;}
+.game{background:rgba(255,255,255,0.1);border-radius:15px;padding:20px;margin:20px 0;box-shadow:0 0 10px rgba(255,255,255,0.2);}
+.joke-box{background:rgba(255,255,255,0.1);padding:15px;border-radius:10px;margin-top:15px;min-height:50px;}
+button{background:#ff0099;border:none;padding:10px 20px;border-radius:10px;margin-top:10px;cursor:pointer;transition:.3s;}
+button:hover{background:#ff66cc;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- PASSWORD SCREEN -->
+<div class="password-screen" id="passwordScreen">
+<h2>🔒 Enter Password to Surprise Yogi 🎁</h2>
+<input type="password" id="passwordInput" placeholder="DD-MM-YYYY" />
+<button onclick="checkPassword()">Enter</button>
+<div id="errorMsg" class="error">Incorrect password! Try again.</div>
+<p id="hintText"></p>
+</div>
+
+<!-- MAIN SITE -->
+<div id="mainSite" style="display:none;">
+
+<!-- HERO -->
+<section class="hero">
+<h1>🎉 Happy Birthday, Yogendra (Yogi)! 🎂</h1>
+<p>Celebrating the most amazing friend with endless joy and laughter!</p>
+<button class="btn" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Let's Celebrate 🎈</button>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline" id="timeline">
+<h2>Yogi’s Journey 🌟</h2>
+<div class="timeline-container">
+<div class="timeline-card">2019 — The day we became best friends 💫</div>
+<div class="timeline-card">2020 — Late-night talks and crazy plans 😅</div>
+<div class="timeline-card">2023-24 — Unforgettable hostel memories together 💖</div>
+<div class="timeline-card">2025 — Still the same pure soul ❤️ hope it remains forever</div>
+</div>
+</section>
+
+<!-- WISHES -->
+<section class="wishes">
+<h2>Wishes from Friends 💬</h2>
+<div class="wishes-grid">
+<div class="wish-card"><h4>Deepak</h4><p>Happy birthday Yogi! You’re more than a friend <b>BROTHER</b> — you’re family. Stay awesome 🎂</p></div>
+<div class="wish-card"><h4>Team</h4><p>Your smile makes every day better. Enjoy your day to the fullest! 🌟</p></div>
+<div class="wish-card"><h4>Everyone</h4><p>May your year be filled with joy, success, and a lot of happiness 🎁</p></div>
+</div>
+</section>
+
+<!-- GIFT -->
+<section class="gift">
+<h2>Click the Gift 🎁</h2>
+<div class="gift-box" onclick="openGift()"></div>
+<div class="message" id="giftMessage">🎉 Surprise Yogi! You mean the world to us — wishing you endless happiness and success!  <b>Future DR.YOGENDRA </b> may your dream come true the all we wish is about❤️</div>
+</section>
+
+<!-- PROFILE CARD -->
+<section class="profile-card">
+<img src="WhatsApp Image 2025-10-17 at 9.45.02 PM.jpeg" alt="Yogi Photo">
+<h2>Yogendra 💖 (Yogi)</h2>
+<p>You're the spark that lights up every day! ✨</p>
+</section>
+
+<!-- FUN ZONE GAMES -->
+<section class="games">
+<h2>🎮 Fun Zone</h2>
+
+<!-- Memory Match Game -->
+<div class="game" id="memoryGame">
+<h3>🧠 Memory Match</h3>
+<div id="memoryBoard" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:300px;margin:10px auto;"></div>
+<button onclick="startMemory()">Start Memory Game</button>
+<p id="memoryMsg" style="margin-top:10px;"></p>
+</div>
+
+<!-- Balloon Pop Game -->
+<div class="game" id="balloonGame">
+<h3>🎈 Pop the Balloons!</h3>
+<div id="balloonArea" style="position:relative;width:100%;height:200px;border:1px solid #fff;margin:10px auto;overflow:hidden;"></div>
+<button onclick="startBalloons()">Start Balloon Pop</button>
+<p id="balloonMsg" style="margin-top:10px;"></p>
+</div>
+
+<!-- Catch the Gift Game -->
+<div class="game" id="catchGame">
+<h3>🎁 Catch the Gifts</h3>
+<div id="catchArea" style="position:relative;width:100%;height:200px;border:1px solid #fff;margin:10px auto;overflow:hidden;background:#222;"></div>
+<button onclick="startCatch()">Start Catch Game</button>
+<p id="catchMsg" style="margin-top:10px;"></p>
+</div>
+
+<!-- Quiz Game -->
+<div class="game" id="quizGame">
+<h3>💡 How Well Do You Know Yogi?</h3>
+<button onclick="startQuiz()">Start Quiz</button>
+<div id="quizBox" style="margin-top:10px;"></div>
+</div>
+</section>
+
+<!-- JOKES -->
+<section class="jokes">
+<h2>😂 Jokes for Yogi</h2>
+<div class="joke-box" id="jokeBox">Click the button for a laugh!</div>
+<button onclick="newJoke()">Tell Me a Joke!</button>
+</section>
+
+<footer>
+<p>© 2025 | Made with ❤️ by Deepak for Yogi(MY SON)</p>
+</footer>
+</div>
+
+<script>
+// ===== PASSWORD SCRIPT =====
+let attempts = 0;
+const correctPassword = "19-10-2006";
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
+  const hintText = document.getElementById("hintText");
+  if(input === correctPassword){
+    document.getElementById("passwordScreen").style.display="none";
+    document.getElementById("mainSite").style.display="block";
+    errorMsg.style.display="none";
+    hintText.textContent="";
+  } else {
+    attempts++;
+    errorMsg.style.display="block";
+    if(attempts===1) hintText.textContent="Hint: It's the date you celebrate every year — use DD-MM-YYYY.";
+    else if(attempts===2) hintText.textContent="Hint: The day is one less than 20; the month is October.";
+    else if(attempts>=3) hintText.innerHTML='Need a stronger hint? <button onclick="revealPassword()">Reveal Hint</button>';
+  }
+}
+function revealPassword(){document.getElementById("hintText").textContent="Final hint: It's Yogi’s birthday date in DD-MM-YYYY format.";}
+
+// ===== CONFETTI =====
+const confettiCanvas=document.getElementById("confetti");const ctx=confettiCanvas.getContext("2d");let confettiPieces=[];function resizeCanvas(){confettiCanvas.width=window.innerWidth;confettiCanvas.height=window.innerHeight;}
+window.addEventListener("resize",resizeCanvas);resizeCanvas();
+for(let i=0;i<150;i++){confettiPieces.push({x:Math.random()*confettiCanvas.width,y:Math.random()*confettiCanvas.height,r:Math.random()*6+2,d:Math.random()*1,color:`hsl(${Math.random()*360},100%,60%)`});}
+function drawConfetti(){ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);confettiPieces.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2,false);ctx.fillStyle=p.color;ctx.fill();});updateConfetti();}
+function updateConfetti(){confettiPieces.forEach(p=>{p.y+=p.d+2;if(p.y>confettiCanvas.height){p.y=0;p.x=Math.random()*confettiCanvas.width;}});}
+setInterval(drawConfetti,30);
+
+// ===== GIFT =====
+function openGift(){document.getElementById('giftMessage').style.display='block';}
+
+// ===== JOKES =====
+const jokes=["Why did the cake go to the doctor? It was feeling crumby! 🍰","What do you give a person who has everything? A place to put it! 😆","Birthdays are good for you — the more you have, the longer you live! 🎂","Yogi, you’re not old — you’re just well-seasoned! 😉","Why was the computer cold on Yogi’s birthday? It left its Windows open! 💻"];
+function newJoke(){const random=Math.floor(Math.random()*jokes.length);document.getElementById("jokeBox").textContent=jokes[random];}
+
+// ===== QUIZ =====
+const quizQuestions=[{q:"What’s Yogi’s nickname?",a:"Yogi"},{q:"What month was Yogi born?",a:"October"},{q:"Is Yogi awesome? (yes/no)",a:"yes"}];
+let quizIndex=0;
+function startQuiz(){const quizBox=document.getElementById("quizBox");if(quizIndex<quizQuestions.length){const question=quizQuestions[quizIndex].q;quizBox.innerHTML=`<p>${question}</p><input id="quizAnswer" placeholder="Your answer..."><button onclick="submitQuiz()">Submit</button>`;} else {quizBox.innerHTML="<p>🎉 You completed the quiz! You know Yogi well! 💖</p>";}}
+function submitQuiz(){const ans=document.getElementById("quizAnswer").value.trim().toLowerCase();const correct=quizQuestions[quizIndex].a.toLowerCase();const quizBox=document.getElementById("quizBox");if(ans===correct){quizIndex++;startQuiz();} else {quizBox.innerHTML+="<p style='color:red;'>❌ Try again!</p>";}}
+
+// ===== MEMORY MATCH GAME =====
+let memoryCards=[];let memoryFirst=null;let memorySecond=null;let memoryLock=false;
+function startMemory(){const board=document.getElementById("memoryBoard");board.innerHTML="";memoryCards=["🍰","🎈","🎁","🎉","🍰","🎈","🎁","🎉"];memoryCards.sort(()=>0.5-Math.random());memoryFirst=null;memorySecond=null;memoryLock=false;document.getElementById("memoryMsg").textContent="";memoryCards.forEach((emoji)=>{const card=document.createElement("div");card.textContent="❓";card.style.fontSize="2rem";card.style.width="50px";card.style.height="50px";card.style.display="flex";card.style.justifyContent="center";card.style.alignItems="center";card.style.background="rgba(255,255,255,0.1)";card.style.borderRadius="10px";card.style.cursor="pointer";card.dataset.value=emoji;card.onclick=()=>flipCard(card);board.appendChild(card);});}
+function flipCard(card){if(memoryLock||card.textContent!=="❓") return;card.textContent=card.dataset.value;if(!memoryFirst){memoryFirst=card;}else{memorySecond=card;memoryLock=true;if(memoryFirst.dataset.value===memorySecond.dataset.value){memoryFirst.style.background="#0f0";memorySecond.style.background="#0f0";resetMemory();}else{setTimeout(()=>{memoryFirst.textContent="❓";memorySecond.textContent="❓";resetMemory();},1000);}}}
+function resetMemory(){memoryFirst=null;memorySecond=null;memoryLock=false;checkMemoryWin();}
+function checkMemoryWin(){const cards=document.querySelectorAll("#memoryBoard div");if([...cards].every(c=>c.textContent!=="❓")){document.getElementById("memoryMsg").textContent="🎉 You matched all cards!";}}
+
+// ===== BALLOON POP =====
+let balloonInterval;
+function startBalloons(){const area=document.getElementById("balloonArea");area.innerHTML="";document.getElementById("balloonMsg").textContent="";let score=0;balloonInterval=setInterval(()=>{const balloon=document.createElement("div");balloon.textContent="🎈";balloon.style.position="absolute";balloon.style.left=Math.random()*90+"%";balloon.style.bottom="0px";balloon.style.fontSize="2rem";balloon.style.cursor="pointer";balloon.onclick=()=>{score++;balloon.remove();document.getElementById("balloonMsg").textContent=`🎉 Score: ${score}`;};area.appendChild(balloon);const move=setInterval(()=>{let bottom=parseInt(balloon.style.bottom);if(bottom>180){balloon.remove();clearInterval(move);}else balloon.style.bottom=bottom+2+"px";},20);},500);setTimeout(()=>{clearInterval(balloonInterval);document.getElementById("balloonMsg").textContent+=" | Game Over!";},10000);}
+
+// ===== CATCH THE GIFT =====
+let catchInterval;
+function startCatch(){const area=document.getElementById("catchArea");area.innerHTML="";document.getElementById("catchMsg").textContent="";const basket=document.createElement("div");basket.style.position="absolute";basket.style.bottom="0px";basket.style.left="50%";basket.style.width="50px";basket.style.height="20px";basket.style.background="#ff0";basket.style.transform="translateX(-50%)";area.appendChild(basket);let score=0;document.addEventListener("mousemove",e=>{const rect=area.getBoundingClientRect();let x=e.clientX-rect.left-25;if(x<0)x=0;if(x>rect.width-50)x=rect.width-50;basket.style.left=x+"px";});catchInterval=setInterval(()=>{const gift=document.createElement("div");gift.textContent="🎁";gift.style.position="absolute";gift.style.top="0px";gift.style.left=Math.random()*(area.offsetWidth-20)+"px";gift.style.fontSize="1.5rem";area.appendChild(gift);const fall=setInterval(()=>{let top=parseInt(gift.style.top);if(top>180){if(Math.abs(top-180)<20 && Math.abs(parseInt(gift.style.left)-parseInt(basket.style.left))<50) score++;gift.remove();clearInterval(fall);document.getElementById("catchMsg").textContent=`🎉 Score: ${score}`;}else gift.style.top=top+2+"px";},20);},700);setTimeout(()=>{clearInterval(catchInterval);document.getElementById("catchMsg").textContent+=" | Game Over!";},10000);}
+</script>
+</body>
+</html>
